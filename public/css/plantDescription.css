@@ -1,103 +1,94 @@
 body {
-    background: linear-gradient(135deg, #FFFBE6 0%, #C0EBA6 100%);
-    font-family: 'Segoe UI', Arial, sans-serif;
-    color: #347928;
-    text-align: center;
-    min-height: 100vh;
-    line-height: 1.6;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
 }
 
 .container {
-    max-width: 90% !important;
-    max-height: 75% !important;
-    margin: 2rem auto;
-    background: rgba(255, 255, 255, 0.95);
-    padding: 2rem;
-    border-radius: 20px;
-    backdrop-filter: blur(10px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
 .plant-image {
-    width: 75% !important;
+    width: 100%;
     height: auto;
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(52, 121, 40, 0.1);
+    border-radius: 10px;
     transition: transform 0.3s ease;
-    object-fit: cover;
-    border: 4px solid #C0EBA6;
 }
 
 .plant-image:hover {
-    transform: scale(1.02);
+    transform: scale(1.05);
 }
 
 h1 {
-    color: #347928;
     font-size: 2.5rem;
-    margin-bottom: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.5px;
+    color: #333;
+    margin-bottom: 20px;
 }
 
-p {
-    color: #347928;
-    font-size: 1.1rem;
-    margin-bottom: 1rem;
-    line-height: 1.8;
+.lead {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.specs-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.seller-info {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.price-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+}
+
+.quantity-selector button {
+    background-color: #ddd;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.quantity-selector input {
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+quantity-selector button:hover {
+    background-color: #ccc;
 }
 
 .btn-primary {
-    background-color: #347928;
+    background-color: #007bff;
     border: none;
-    color: #FFFBE6;
-    font-weight: 600;
-    padding: 12px 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(52, 121, 40, 0.2);
-    transition: all 0.3s ease;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
 .btn-primary:hover {
-    background-color: #2a6320;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(52, 121, 40, 0.3);
-}
-
-.text-start {
-    padding: 2rem;
-}
-
-h4 {
-    color: #347928;
-    font-weight: 600;
-    margin-top: 1.5rem;
-    font-size: 1.4rem;
-}
-
-.badge.bg-success {
-    background-color: #347928 !important;
-    color: #FFFBE6;
-}
-
-.seller-info .card {
-    background-color: #FFFBE6 !important;
-    border: 1px solid #C0EBA6;
-}
-
-.text-warning {
-    color: #FCCD2A !important;
-}
-
-.btn-outline-secondary {
-    color: #347928;
-    border-color: #C0EBA6;
-}
-
-.btn-outline-secondary:hover {
-    background-color: #C0EBA6;
-    color: #347928;
-    border-color: #C0EBA6;
+    background-color: #0056b3;
 }
 
 /* Responsive adjustments */

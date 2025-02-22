@@ -1,6 +1,29 @@
 body {
     background-color: #f4f4f9;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Profile Card */
+.profile-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
 /* Profile Image */
@@ -24,17 +47,101 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    background-color: #e0f7fa;
 }
 
-/* Badge Image */
-.badge-img {
-    width: 150px; /* Increased size */
-    height: 150px; /* Increased size */
-    border-radius: 50%;
-    border: 3px solid #4caf50;
+.profile-svg svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Profile Details */
+.profile-details-card {
     background-color: #fff;
-    margin: 10px; /* Adjusted margin */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Added box shadow */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-details-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.profile-details-card h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #4caf50;
+    padding-bottom: 10px;
+}
+
+.profile-details-card p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.profile-details-card p strong {
+    color: #333;
+    margin-right: 10px;
+}
+
+.profile-details-card p i {
+    margin-right: 10px;
+    color: #4caf50;
+}
+
+/* Username and Email Styling */
+.profile-details-card .username {
+    font-size: 1.5rem;
+    color: #4caf50;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.profile-details-card .email {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.profile-details-card .email i {
+    margin-right: 10px;
+    color: #4caf50;
+}
+
+/* Button */
+.btn-primary {
+    background-color: #4caf50;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #388e3c;
+    transform: scale(1.05);
+}
+
+/* Transaction History */
+#transaction-history {
+    display: none;
+}
+
+#transaction-history h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 20px;
 }
 
 .table-striped th, .table-striped td {
@@ -53,4 +160,142 @@ body {
 
 .table-striped tr:hover {
     background-color: #e0e0e0;
+}
+
+/* Badges Section */
+.badges-section {
+    margin-top: 20px;
+}
+
+.badges-section h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.badges-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.badge-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #4caf50;
+    background-color: #fff;
+    margin: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.badge-img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Styling the user info container */
+/* User info card with modern glass effect */
+.user-card {
+    background: linear-gradient(135deg, rgba(102, 187, 106, 0.2), rgba(255, 255, 255, 0.5)); /* Soft green gradient */
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, rgba(102, 187, 106, 0.2), rgba(255, 255, 255, 0.5)); /* Soft green gradient */
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.1);
+    max-width: 450px;
+    margin: 40px auto;
+    font-family: 'Poppins', sans-serif;
+
+
+/* Individual information rows */
+/* User info card with modern glass effect */
+.user-card {
+    background: linear-gradient(135deg, rgba(102, 187, 106, 0.2), rgba(255, 255, 255, 0.5)); /* Soft green gradient */
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.1);
+    max-width: 450px;
+    margin: 40px auto;
+    font-family: 'Poppins', sans-serif;
+    text-align: left;
+    border-left: 5px solid #1b5e20;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Ensuring uniform alignment and spacing */
+.user-card p {
+    font-size: 1.1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    transition: all 0.3s ease-in-out;
+    color: #1b5e20; /* Dark green for contrast */
+    background: rgba(76, 175, 80, 0.1); /* Light green background */
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    margin: 8px 0;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Prevent email from overflowing */
+.user-card p strong {
+    color: #004d40; /* Deep teal green */
+    min-width: 160px; /* Consistent label width */
+    display: inline-block;
+}
+
+/* Make email and long text wrap instead of overflowing */
+.user-card p span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex-grow: 1;
+    max-width: 220px; /* Adjust width to prevent overflow */
+}
+
+/* Hover effect for better UI experience */
+.user-card p:hover {
+    background: rgba(76, 175, 80, 0.2);
+    transform: scale(1.03);
+    box-shadow: 0px 5px 15px rgba(76, 175, 80, 0.2);
+}
+
+/* Adding attractive icons */
+.user-card p::before {
+    font-size: 1.3rem;
+}
+
+.user-card p:nth-child(1)::before { content: "👤"; color: #1b5e20; } /* Username */
+.user-card p:nth-child(2)::before { content: "📧"; color: #388e3c; } /* Email */
+.user-card p:nth-child(3)::before { content: "🌱"; color: #43a047; } /* Adoptions */
+.user-card p:nth-child(4)::before { content: "🌿"; color: #1b5e20; } /* Plants */
+
+/* Responsive fix for mobile screens */
+@media (max-width: 480px) {
+    .user-card {
+        max-width: 90%;
+        padding: 15px;
+    }
+    .user-card p {
+        flex-wrap: wrap;
+        white-space: normal;
+    }
+    .user-card p strong {
+        min-width: 100px; /* Adjust for small screens */
+    }
+    .user-card p span {
+        max-width: 100%;
+        display: block;
+    }
 }

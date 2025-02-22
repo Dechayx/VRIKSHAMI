@@ -47,7 +47,7 @@ body {
 
 .flow-image {
     width: 100%;
-    height: 25vh; /* Decreased height of the flow image */
+    height: 50vh; /* Decreased height of the flow image */
     object-fit: cover;
     display: block;
     margin: 2rem 0; /* Space between the flow image and other sections */
@@ -199,6 +199,7 @@ body {
     align-items: center;
     text-align: center;
     transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    height: 100%; /* Ensure all cards have the same height */
 }
 
 .ngo-card:hover {
@@ -337,7 +338,7 @@ body {
 
 .ngo-logo-container {
     width: 5rem; /* Decreased size */
-    height: 5rem; /* Decreased size */
+    height: 6rem; /* Decreased size */
     border-radius: 50%;
     overflow: hidden;
     background-color: #ffffff; /* White background for logo container */
@@ -421,4 +422,83 @@ body {
 
 .adoption-btn:hover {
     background-color: #2a6320; /* Darker green on hover */
+}
+
+/* Plant Blocks Section */
+.card {
+    background-color: #f9f9f9; /* Light background color for the card */
+    border: 1px solid #ddd; /* Light border */
+    border-radius: 1rem; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Box shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for hover effects */
+    margin-bottom: 2rem; /* Space between cards */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ensure content is evenly spaced */
+    height: 100%; /* Ensure all cards have the same height */
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Slight lift on hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
+}
+
+.card-img-top {
+    border-top-left-radius: 1rem; /* Rounded corners for the top image */
+    border-top-right-radius: 1rem; /* Rounded corners for the top image */
+    height: 200px; /* Fixed height for the image */
+    object-fit: cover; /* Cover the entire area */
+}
+
+.card-body {
+    padding: 1.5rem; /* Padding inside the card body */
+    text-align: center; /* Centered text */
+    flex-grow: 1; /* Ensure the card body takes up available space */
+}
+
+.card-title {
+    font-size: 1.5rem; /* Larger font size for the title */
+    font-weight: bold; /* Bold title */
+    color: #2e8b57; /* Dark green color */
+    margin-bottom: 1rem; /* Space below the title */
+}
+
+.card-text {
+    font-size: 1rem; /* Standard font size for the text */
+    color: #666; /* Gray color for the text */
+    margin-bottom: 1rem; /* Space below the text */
+}
+
+.card h5 {
+    font-size: 1.2rem; /* Font size for the price */
+    color: #2e8b57; /* Dark green color */
+    margin-bottom: 1rem; /* Space below the price */
+}
+
+.btn-primary {
+    background-color: #2e8b57; /* Dark green background */
+    border: none; /* No border */
+    color: white; /* White text */
+    padding: 0.75rem 1.5rem; /* Padding inside the button */
+    font-size: 1rem; /* Standard font size */
+    border-radius: 0.5rem; /* Rounded corners */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transition for hover effects */
+}
+
+.btn-primary:hover {
+    background-color: #1e6b47; /* Darker green on hover */
+    transform: scale(1.05); /* Slightly larger on hover */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 150px; /* Adjusted height for smaller screens */
+    }
+}
+
+@media (max-width: 480px) {
+    .card-img-top {
+        height: 100px; /* Adjusted height for smaller screens */
+    }
 }

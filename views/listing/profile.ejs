@@ -19,14 +19,18 @@
             <!-- Right: User Profile & Transaction History -->
             <div class="col-md-8">
                 <div class="card p-3 profile-details-card">
-                    <h2>User Profile</h2>
-                    <p><strong>Username:</strong> <%= user.username %></p>
-                    <p><strong>Email:</strong> <%= user.email %></p>
-                    <p><strong>Total Number of Adoptions:</strong> <%= user.adoptions.length %></p>
-                    <p><strong>Total Number of Plants:</strong> <%= user.plants.length %></p>
+                    
+                    <div class="user-card">
+                        <h2>User Profile</h2>
+                        <p><strong>Username:</strong> <%= user.username %></p>
+                        <p><strong>Email:</strong> <%= user.email %></p>
+                        <p><strong>Total Number of Adoptions:</strong> <%= user.adoptions.length %></p>
+                        <p><strong>Total Number of Plants:</strong> <%= user.plants.length %></p>
+                    </div>
+                    
                     
                     <button id="toggle-transactions" class="btn btn-primary mt-3">Show Transaction History</button>
-                    <div id="transaction-history" class="mt-4" style="display: none;">
+                    <div id="transaction-history" class="mt-4">
                         <h3>Transaction History</h3>
                         <table class="table table-striped">
                             <thead>
@@ -53,10 +57,10 @@
                             <div class="badges-container">
                                 <img src="/images/1.jpg" class="badge-img" alt="Badge">
                                 <% if (totalUsers >= 5) { %>
-                                    <img src="/images/2.png" class="badge-img" alt="Badge">
+                                    <img src="/images/5.jpg" class="badge-img" alt="Badge">
                                 <% } %>
                                 <% if (totalUsers >= 10) { %>
-                                    <img src="/images/3.jpg" class="badge-img" alt="Badge">
+                                    <img src="/images/2.png" class="badge-img" alt="Badge">
                                 <% } %>
                                 <% if (totalUsers >= 15) { %>
                                     <img src="/images/4.jpg" class="badge-img" alt="Badge">

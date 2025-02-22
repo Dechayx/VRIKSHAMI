@@ -180,7 +180,7 @@
                                 // 3. Create a button to send the request with stored details and transaction ID
                                 var sendRequestButton = document.createElement('button');
                                 sendRequestButton.className = 'btn btn-success';
-                                sendRequestButton.innerText = 'Send Request';
+                                sendRequestButton.innerText = 'Done';
                                 sendRequestButton.onclick = function () {
                                     var currentDate = new Date().toISOString(); // Get the current date in ISO format
                                     $.post('/ngo/<%= ngo._id %>', { userName: userName, userEmail: userEmail, paymentId: paymentId, totalAmount: totalAmount, date: currentDate }, function (response) {

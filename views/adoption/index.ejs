@@ -23,7 +23,7 @@
         <!-- Flow Image Section -->
         <div class="flow-image-section text-center mb-4">
             <!-- Full-width flow image -->
-            <img src="/images/flow.png" alt="Flow Image" class="flow-image">
+            <img src="/images/finalFlow.jpg" alt="Flow Image" class="flow-image">
         </div>
 
         <!-- Image Section -->
@@ -40,12 +40,12 @@
                             <p class="stat-value"><%= totalEntries %></p>
                         </div>
                         <div class="stat-item">
-                            <i class="fas fa-dollar-sign stat-icon"></i>
+                            <i class="fas fa-rupee-sign stat-icon"></i>
                             <p class="stat-value"><%= totalMoneyAllUsers %></p>
                         </div>
                         <div class="stat-item">
                             <i class="fas fa-leaf stat-icon"></i>
-                            <p class="stat-value"><%=totalPlantsAll%></p>
+                            <p class="stat-value"><%= totalPlantsAll %></p>
                         </div>
                         <!-- Add Carbon Footprint Stat -->
                         <div class="stat-item">
@@ -88,6 +88,38 @@
             <!-- See More Button -->
             <div class="text-center mt-4">
                 <a href="/adoption"><button class="see-more-button">See More</button></a>
+            </div>
+        </div>
+
+        <!-- Plant Blocks Section -->
+        <div class="container mt-5">
+            <h1>Buy-Sell Plants</h1> <br>
+            <div class="row">
+                <% plants.forEach(plant => { %>
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="card cards" style="width: 18rem;">
+                        <img src="<%= plant.plantImg %>" class="card-img-top" alt="<%= plant.plantName %>">
+                        <div class="card-body">
+                            <h5 class="card-title"><%= plant.plantName %></h5>
+                            <p class="card-text"><%= plant.plantDescription %></p>
+                            <h5>&#8377;<%= plant.plantPrice %></h5>
+                            <!-- Form inside the card -->
+                            <form action="/plantDescription/<%=plant._id%>" method="GET">
+                                <input type="hidden" name="plant" value="<%= plant.plantName %>">
+                                <input type="hidden" name="img" value="<%= plant.plantImg %>">
+                                <input type="hidden" name="description" value="<%= plant.plantDescription %>">
+                                <input type="hidden" name="price" value="<%= plant.plantPrice %>">
+                                <button type="submit" class="btn btn-primary mt-2">View Details</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+
+            <!-- Show More Button -->
+            <div class="text-center mt-4">
+                <a href="/sell"><button class="see-more-button">Show More</button></a>
             </div>
         </div>
 

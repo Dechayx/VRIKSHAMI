@@ -60,10 +60,10 @@ app.get("/", async (req, res) => {
             req.session.referral = referralCode; // Store referral code in session
             console.log(`Referral Code Stored in Session: ${referralCode}`);
         }
-        const user = await User.findOne({ user_id: req.session.user_id }).populate('adoptions').populate('plants');
-        if (!user) {
-            return res.redirect('/login'); // Redirect to login if user is not found
-        }
+        // const user = await User.findOne({ user_id: req.session.user_id }).populate('adoptions').populate('plants');
+        // if (!user) {
+        //     return res.redirect('/login'); // Redirect to login if user is not found
+        // }
         
         const totalEntries = await User.countDocuments();
 
@@ -85,12 +85,16 @@ app.get("/", async (req, res) => {
 
         const totalPlantsAll = totalAdoptionsAllUsers + totalDonateAllUsers;
 
+        // Fetch plants
+        const plants = await BuySell.find().limit(3); // Fetch latest 3 plants
+
         res.render("adoption/index.ejs", {
             ngos,
             totalEntries,
             totalMoneyAllUsers, // Pass the total money to the template
             articles,
             totalPlantsAll,
+            plants, // Pass the plants to the template
             cssFile: "home.css"
         });
     } catch (error) {
@@ -133,6 +137,9 @@ app.get("/adoption", async (req, res) => {
     try {
         
         const ngos= await Ngo.find();
+        if(!req.session.user_id){
+            return res.redirect('/login');
+        }
         res.render('adoption/adoption', {
           ngos,
             cssFile: "adoption.css"
@@ -147,6 +154,9 @@ app.get('/ngo/:_id', async (req, res) => {
     const ngoId = req.params;
     try {
         const ngo = await Ngo.findById(ngoId); // Fetch NGO by ObjectId from MongoDB
+        if(!req.session.user_id){
+            return res.redirect('/login');
+        }
         if (ngo) {
             res.render('adoption/ngo-detail', { ngo: ngo, title: `${ngo.name} - Tree Adoption Details`, cssFile: "ngo-detail.css" });
         } else {
