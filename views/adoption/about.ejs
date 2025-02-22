@@ -1,0 +1,29 @@
+<% layout("/layouts/boilerplate") %>
+
+<body>
+    <section>
+        <h2>Our NGOs</h2>
+        <ul class="ngo-list">
+            <% ngos.forEach(ngo => { %>
+                <li class="ngo-item">
+                    <h3><%= ngo.name %></h3>
+                    <p><%= ngo.description %></p>
+                    <p><a href="<%= ngo.trustLink %>" target="_blank">Visit Trust Link</a></p>
+                    <% if (ngo.adoptionIds.length > 0) { %>
+                        <h4>Donation History:</h4>
+                        <ul class="adoption-list">
+                            <% ngo.adoptionIds.forEach(adoption => { %>
+                                <li class="adoption-item">
+                                    <p><strong>ID:</strong> <%= adoption.adoptionId %></p>
+                                    <p><strong>Price:</strong> <%= adoption.adoptionPrice %></p>
+                                    <p><strong>Transaction ID:</strong> <%= adoption.transactionId %></p>
+                                    <p><strong>Date:</strong> <%= adoption.adoptionDate.toDateString() %></p>
+                                </li>
+                            <% }); %>
+                        </ul>
+                    <% } %>
+                </li>
+            <% }); %>
+        </ul>
+    </section>
+</body>

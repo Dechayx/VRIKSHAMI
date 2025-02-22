@@ -1,0 +1,20 @@
+<% layout('layouts/boilerplate') -%>
+<body>
+    <div class="confirmation-container">
+        <h1>🎉 Purchase Confirmed!</h1>
+        <p>Thank you for purchasing <span class="highlight"><%= plant %></span>.</p>
+        <p><strong>Quantity:</strong> <%= quantity %></p>
+        <p><strong>Total Price:</strong> Rs <%= price * quantity %></p>
+
+        <h2>📍 Seller Information</h2>
+        <p><strong>Name:</strong> <%= seller_name %></p>
+        <p><strong>Contact:</strong> <%= seller_contact %></p>
+        <p><strong>Address:</strong> <%= seller_address %></p>
+
+        <h3>✅ Please screenshot this for your records!</h3>
+
+        <button class="btn-download" onclick="window.print()">Download Screenshot</button>
+        <a href="/sell" class="btn-go-back">Go Back</a>
+
+    </div>
+</body>

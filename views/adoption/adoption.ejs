@@ -1,0 +1,41 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <h1>Adoption</h1>
+    <%# Include layout and set title %>
+
+    <div class="container">
+        <h1>Adopt a Tree with Our Partner NGOs</h1> <br>
+        <div class="row ngo-grid-row">
+            <% ngos.forEach(ngo => { %>
+                <div class="col-md-4 ngo-grid-col">
+                    <div class="ngo-card">
+                        <div class="ngo-logo-container">
+                            <img src="<%= ngo.logo %>" alt="<%= ngo.name %> Logo" class="ngo-logo">
+                        </div>
+                        <div class="ngo-info">
+                            <h5 class="ngo-name">
+                                <%= ngo.name %>
+                            </h5>
+                            <p class="ngo-description">
+                                <%= ngo.description.substring(0, 80) %>...
+                            </p>
+                        </div>
+                        <div class="adoption-price">
+                            <span class="price"><i class="fas fa-rupee-sign"></i>
+                                <%= ngo.adoptionPrice.toFixed(2) %>
+                            </span> / tree
+                        </div>
+                        <div class="adopt-button-container">
+                            <a href="/ngo/<%= ngo._id %>" class="adopt-tree-button">
+                                <i class="fas fa-seedling button-icon"></i> Adopt a Tree
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        
+
+    </div>
+</body>

@@ -1,0 +1,56 @@
+body {
+    background-color: #f4f4f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Profile Image */
+.profile-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 3px solid #4caf50;
+    padding: 5px;
+}
+
+/* Profile SVG */
+.profile-svg {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    border: 3px solid #4caf50;
+    border-radius: 50%;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Badge Image */
+.badge-img {
+    width: 150px; /* Increased size */
+    height: 150px; /* Increased size */
+    border-radius: 50%;
+    border: 3px solid #4caf50;
+    background-color: #fff;
+    margin: 10px; /* Adjusted margin */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Added box shadow */
+}
+
+.table-striped th, .table-striped td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table-striped th {
+    background-color: #4caf50;
+    color: #ffffff;
+}
+
+.table-striped tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.table-striped tr:hover {
+    background-color: #e0e0e0;
+}

@@ -1,0 +1,182 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <div class="container-fluid p-0 adoption">
+        <!-- GIF Section -->
+        <div class="video-quote-container d-flex align-items-center justify-content-center">
+            <!-- Video Section -->
+            <div class="col-md-6 video-container">
+                <!-- HTML5 Video Tag for Local Video -->
+                <video class="home-video" autoplay muted loop poster="/images/video-poster.jpg">
+                    <source src="/images/homePageVideo.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <!-- Quote and Button Section -->
+            <div class="col-md-6 quote-container d-flex flex-column justify-content-center align-items-center">
+                <blockquote class="quote">
+                    "The best time to plant a tree was 20 years ago.<br> The second best time is now."
+                </blockquote>
+                <a href="/adoption" class="btn btn-primary adoption-btn">Adoption</a>
+            </div>
+        </div>
+
+        <!-- Flow Image Section -->
+        <div class="flow-image-section text-center mb-4">
+            <!-- Full-width flow image -->
+            <img src="/images/flow.png" alt="Flow Image" class="flow-image">
+        </div>
+
+        <!-- Image Section -->
+        <div class="image-section position-relative mb-4">
+            <!-- Full-width image -->
+            <img src="https://d1xls0wlmfol3j.cloudfront.net/wp-content/themes/sankalptaru/dist/images/footer/footer-background.jpg" alt="Background Image" class="myimage">
+
+            <!-- Overlay Text -->
+            <div class="overlay-content">
+                <div class="overlay-text">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <i class="fas fa-users stat-icon"></i>
+                            <p class="stat-value"><%= totalEntries %></p>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-dollar-sign stat-icon"></i>
+                            <p class="stat-value"><%= totalMoneyAllUsers %></p>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-leaf stat-icon"></i>
+                            <p class="stat-value"><%=totalPlantsAll%></p>
+                        </div>
+                        <!-- Add Carbon Footprint Stat -->
+                        <div class="stat-item">
+                            <i class="fas fa-globe-americas stat-icon"></i>
+                            <% const carbonFootprintRemoved = totalPlantsAll * 20;  // 20 kg CO2 per tree (example) %>
+                            <p class="stat-value"><%= carbonFootprintRemoved %> kg</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NGO Cards Section -->
+        <div class="container mt-5">
+            <h1>Plant a Tree with Our Partner NGOs</h1> <br>
+            <div class="row">
+                <% ngos.slice(0, 3).forEach(ngo => { %>
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="ngo-card">
+                        <div class="ngo-logo-container">
+                            <img src="<%= ngo.logo %>" alt="<%= ngo.name %> Logo" class="ngo-logo">
+                        </div>
+                        <div class="ngo-info">
+                            <h5 class="ngo-name"><%= ngo.name %></h5>
+                            <p class="ngo-description"><%= ngo.description %></p>
+                        </div>
+                        <div class="adoption-price">
+                            <span class="price"><i class="fas fa-rupee-sign"></i> <%= ngo.adoptionPrice.toFixed(2) %></span> / tree
+                        </div>
+                        <div class="adopt-button-container">
+                            <a href="/ngo/<%= ngo._id %>" class="adopt-tree-button">
+                                <i class="fas fa-seedling button-icon"></i> Adopt a Tree
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+
+            <!-- See More Button -->
+            <div class="text-center mt-4">
+                <a href="/adoption"><button class="see-more-button">See More</button></a>
+            </div>
+        </div>
+
+        <!-- Articles Section -->
+        <div class="container mt-5">
+            <h1 class="text-center">Articles</h1>
+            <div class="row">
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="card" onclick="window.location='<%= articles[2].link %>'">
+                        <div class="image-container">
+                            <img src="<%= articles[2].imgSrc %>" class="card-img-top" alt="<%= articles[2].title %>">
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text"><%= articles[2].title %></p>
+                        </div>
+                        <div class="card-footer">
+                            <div class="icon"><span style="color: red;">❤</span> <%= articles[2].likes %></div>
+                            <div class="icon"><span>💬</span> <%= articles[2].comments %></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="card" onclick="window.location='<%= articles[0].link %>'">
+                        <div class="image-container">
+                            <img src="<%= articles[0].imgSrc %>" class="card-img-top" alt="<%= articles[0].title %>">
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text"><%= articles[0].title %></p>
+                        </div>
+                        <div class="card-footer">
+                            <div class="icon"><span style="color: red;">❤</span> <%= articles[0].likes %></div>
+                            <div class="icon"><span>💬</span> <%= articles[0].comments %></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="card" onclick="window.location='<%= articles[1].link %>'">
+                        <div class="image-container">
+                            <img src="<%= articles[1].imgSrc %>" class="card-img-top" alt="<%= articles[1].title %>">
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text"><%= articles[1].title %></p>
+                        </div>
+                        <div class="card-footer">
+                            <div class="icon"><span style="color: red;">❤</span> <%= articles[1].likes %></div>
+                            <div class="icon"><span>💬</span> <%= articles[1].comments %></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="/article"><button class="see-more-button">See More</button></a>
+            </div>
+        </div>
+
+        <!-- NGO Logos Carousel Section -->
+        <div class="container mt-5">
+            <h1 class="text-center">Our Partner NGOs</h1>
+            <div id="ngoCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="d-flex justify-content-around">
+                            <div class="ngo-logo-container">
+                                <img src="images/pict nss.png" alt="NGO 1 Logo" class="ngo-logo">
+                            </div>
+                            <div class="ngo-logo-container">
+                                <img src="images/Antarman-Social-Welfare-Foundation-1-e1732895518117.webp" alt="NGO 2 Logo" class="ngo-logo">
+                            </div>
+                            <div class="ngo-logo-container">
+                                <img src="images/cropped-Divine-winspire-logo.png" alt="NGO 3 Logo" class="ngo-logo">
+                            </div>
+                            <div class="ngo-logo-container">
+                                <img src="images/lifeisgiving.png" alt="NGO 4 Logo" class="ngo-logo">
+                            </div>
+                            <div class="ngo-logo-container">
+                                <img src="images/bandhufoundation.png" alt="NGO 5 Logo" class="ngo-logo">
+                            </div>
+                            <div class="ngo-logo-container">
+                                <img src="images/Sulochna_smriti-1.png" alt="NGO 6 Logo" class="ngo-logo">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>

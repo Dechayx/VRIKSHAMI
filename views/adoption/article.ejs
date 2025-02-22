@@ -1,0 +1,70 @@
+<% layout("/layouts/boilerplate") %>
+<style>
+    .card {
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+    }
+
+    .image-container {
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .image-container img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .card-body {
+        text-align: center;
+    }
+
+    .card-footer {
+        background-color: #f8f9fa;
+        border-top: 1px solid #e9ecef;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .icon {
+        display: flex;
+        align-items: center;
+    }
+
+    .icon span {
+        margin-right: 5px;
+    }
+</style>
+<body>
+    <h1 style="text-align: center; color: #347928;">Articles</h1>
+    <div class="container mt-4">
+        <div class="row row-cols-1 row-cols-md-4 g-4">
+            <% articles.forEach(article => { %>
+                <div class="col">
+                    <div class="card" onclick="window.location='<%= article.link %>'">
+                        <div class="image-container">
+                            <img src="<%= article.imgSrc %>" class="card-img-top" alt="<%= article.title %>">
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text"><%= article.title %></p>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between">
+                            <div class="icon">
+                                <span style="color: red;">❤</span> <%= article.likes %>
+                            </div>
+                            <div class="icon">
+                                <span>💬</span> <%= article.comments %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</body>

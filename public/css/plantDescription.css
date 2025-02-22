@@ -1,0 +1,150 @@
+body {
+    background: linear-gradient(135deg, #FFFBE6 0%, #C0EBA6 100%);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #347928;
+    text-align: center;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 90% !important;
+    max-height: 75% !important;
+    margin: 2rem auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plant-image {
+    width: 75% !important;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(52, 121, 40, 0.1);
+    transition: transform 0.3s ease;
+    object-fit: cover;
+    border: 4px solid #C0EBA6;
+}
+
+.plant-image:hover {
+    transform: scale(1.02);
+}
+
+h1 {
+    color: #347928;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+p {
+    color: #347928;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.btn-primary {
+    background-color: #347928;
+    border: none;
+    color: #FFFBE6;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(52, 121, 40, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #2a6320;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 121, 40, 0.3);
+}
+
+.text-start {
+    padding: 2rem;
+}
+
+h4 {
+    color: #347928;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    font-size: 1.4rem;
+}
+
+.badge.bg-success {
+    background-color: #347928 !important;
+    color: #FFFBE6;
+}
+
+.seller-info .card {
+    background-color: #FFFBE6 !important;
+    border: 1px solid #C0EBA6;
+}
+
+.text-warning {
+    color: #FCCD2A !important;
+}
+
+.btn-outline-secondary {
+    color: #347928;
+    border-color: #C0EBA6;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #C0EBA6;
+    color: #347928;
+    border-color: #C0EBA6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .plant-image {
+        width: 100% !important;
+        margin-bottom: 1.5rem;
+    }
+
+    .text-start {
+        padding: 1rem;
+    }
+}
+
+/* Animation for content */
+.row {
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Price tag styling */
+h4:before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 20px;
+    background-color: #347928;
+    margin-right: 10px;
+    vertical-align: middle;
+    border-radius: 2px;
+}

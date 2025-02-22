@@ -1,0 +1,34 @@
+<% layout('layouts/boilerplate') -%>
+
+<body>
+    <h1 style="text-align: center;color: #347928;">Buy-Sell</h1>
+    <br>
+    <div class="button-container">
+        <a href="/addPlant" class="sell-button">Sell</a>
+    </div>
+    <div class="card-container">
+        <% plant.forEach(plant => { %>
+            <div class="card cards" style="width: 18rem;">
+                <img src="<%= plant.plantImg %>" class="card-img-top" alt="<%= plant.plantName %>">
+                <div class="card-body">
+                    <h5 class="card-title"><%= plant.plantName %></h5>
+                    <p class="card-text"><%= plant.plantDescription %></p>
+                    <h5>Rs.<%= plant.plantPrice %></h5>
+        
+                    <!-- Form inside the card -->
+                    <form action="/plantDescription/<%=plant._id%>" method="GET">
+                        <input type="hidden" name="plant" value="<%= plant.plantName %>">
+                        <input type="hidden" name="img" value="<%= plant.plantImg %>">
+                        <input type="hidden" name="description" value="<%= plant.plantDescription %>">
+                        <input type="hidden" name="price" value="<%= plant.plantPrice %>">
+                        <button type="submit" class="btn btn-primary mt-2">View Details</button>
+                    </form>
+                    
+                </div>
+            </div>
+        <% }) %>
+        
+    </div>
+
+    
+</body>

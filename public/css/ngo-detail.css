@@ -1,0 +1,131 @@
+/* public/css/style.css - (Add or update these styles within your style.css file) */
+
+/* --- Specific Styles for ngo-detail.ejs --- */
+
+.ngo-detail-card {
+    padding: 30px;
+    background-color: #FFFBE6; /* White card background for detail page, consistent with image style */
+    border-radius: 20px;       /* Rounded corners consistent with image */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Subtle shadow like in image */
+    align-items: stretch; /* To allow content to align top & bottom better if needed */
+    text-align: left;      /* Left align text in detail card, more readable for descriptions */
+}
+
+.ngo-detail-logo {
+    max-width: 150px;
+    /* Larger logo for detail page */
+    display: block;
+    margin: 0 auto 30px; /* Increased margin-bottom for logo spacing */
+    border-radius: 10px; /* Rounded logo image for detail card */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08); /* Shadow for logo */
+}
+
+.ngo-detail-description {
+    font-size: 1.1rem; /* Slightly larger description in detail page */
+    line-height: 1.8;
+    margin-bottom: 30px; /* Increased margin-bottom for description spacing */
+    text-align: left; /* Left-align description text */
+    color: #555;      /* Softer description color */
+}
+
+.ngo-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.stat-item {
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 2rem; /* Larger stat numbers in detail page */
+    font-weight: bolder; /* Make stat numbers bolder */
+    color: #FCCD2A;
+    /* Yellow/Gold for stats */
+}
+
+.stat-label {
+    font-size: 0.95rem; /* Slightly larger stat labels */
+    color: #777;        /* Lighter grey for stat labels */
+}
+
+.learn-more-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.learn-more-button {
+    background-color: #e6f7d9;
+    /* Light green button for "Learn More"  */
+    color: #347928;
+    /* Dark Green Text */
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    /* Add hover effect if needed */
+    display: inline-flex;
+    /* For icon alignment */
+    align-items: center;
+    justify-content: center;
+}
+
+.learn-more-button:hover {
+    background-color: #d0edb6; /* Darker light green on hover */
+    transform: scale(1.03);
+    /* Slight scale up on hover for feedback */
+}
+
+.donate-now-button {
+    padding: 15px 40px;
+    /* Larger button on detail page */
+    font-size: 1.1rem;
+    margin: 20px auto;
+    /* Center the button horizontally and add some vertical margin */
+    display: block;
+    /* Make it a block element to center using margin auto */
+    border: 2px solid black; /* Added border to donate now button as per image style*/
+    border-radius: 50px;    /* More rounded donate now button as per image*/
+    font-weight: bolder; /* Bolder text on donate now button */
+    color: #347928;     /* Green text for donate now button */
+
+}
+
+.donate-now-button:hover {
+    color: white; /* Change text to white on hover for better contrast with light green hover color */
+    border-color: #347928; /* Keep green border on hover */
+}
+.payment-success-message {
+    background-color: #d4edda;
+    /* Very light green background for success */
+    color: #155724;
+    /* Dark green success text */
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #c3e6cb;
+    /* Light green border */
+    text-align: center;
+}
+
+.payment-success-message .success-icon {
+    font-size: 2.5em;
+    /* Large success icon */
+    color: #28a745;
+    /* Bootstrap success color for icon */
+    margin-bottom: 15px;
+}
+
+.payment-success-message .quote {
+    font-style: italic;
+    font-size: 0.95em;
+    color: #555;
+    /* slightly darker grey for quote text */
+    margin-top: 10px;
+}

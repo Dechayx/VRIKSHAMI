@@ -1,0 +1,103 @@
+<% layout('/layouts/boilerplate') -%>
+
+<body>
+    <div class="container">
+        <div class="row d-flex align-items-center">
+            <!-- Image Gallery Section -->
+            <div class="col-md-6">
+                <div class="product-gallery">
+                    <img src="<%= plant.plantImg %>" alt="<%= plant.plantName %>" class="plant-image">
+                    <div class="thumbnail-gallery mt-3 d-flex justify-content-center gap-2">
+                        <!-- Additional thumbnails can be added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Info Section -->
+            <div class="col-md-6 text-start">
+                <div class="badge bg-success mb-2">In Stock - <%= plant.quantity%></div>
+                <h1><%= plant.plantName %></h1>
+                <p class="lead"><%= plant.plantDescription %></p>
+                
+                <!-- Product Specifications -->
+                <div class="specs-container my-4">
+                    <h4 class="mb-3">Product Specifications</h4>
+                    <div class="row">
+                        <div class="col-6">
+                            <p><strong>Category:</strong> <%= plant.plantSpecifications.category %></p>
+                            <p><strong>Height:</strong> <%= plant.plantSpecifications.height%></p>
+                        </div>
+                        <div class="col-6">
+                            <p><strong>Care Level:</strong> <%= plant.plantSpecifications.careLevel %></p>
+                            <p><strong>Lifespan:</strong> <%= plant.plantSpecifications.lifeSpan %></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="seller-info mb-4">
+                    <h4>Seller Information</h4>
+                    <div class="card border-0 bg-light p-3">
+                        <p class="mb-1"><strong>Name:</strong> Dechayx</p>
+                        <p class="mb-1"><strong>Location:</strong> <%= plant.seller.address %> </p>
+                        <p class="mb-1"><strong>Contact:</strong> <%= plant.seller.contact %></p>
+                    </div>
+                </div>
+
+                <!-- Price and Cart Section -->
+                <div class="price-container">
+                    <h4>Price: Rs<%= plant.plantPrice %></h4>
+                    <form action="/buy/<%= plant._id %>" method="POST">
+                        <input type="hidden" name="plant" value="<%= plant.plantName %>">
+                        <input type="hidden" name="img" value="<%= plant.plantImg %>">
+                        <input type="hidden" name="description" value="<%= plant.plantDescription %>">
+                        <input type="hidden" name="price" value="<%= plant.plantPrice %>">
+                        <div class="d-flex gap-2 mt-3">
+                            <div class="quantity-selector d-flex align-items-center border rounded p-2">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="decrement-btn">-</button>
+                                <input type="number" class="form-control mx-2" name="quantity" value="1" min="1" style="width: 60px;" id="quantity">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="increment-btn">+</button>
+                            </div>
+                            <button type="submit" class="btn btn-primary flex-grow-1">Buy</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden div to store max quantity -->
+    <div id="plant-data" data-max-quantity="<%= plant.quantity %>"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Get the stored max quantity from the hidden div
+            const plantData = document.getElementById("plant-data");
+            const maxQuantity = parseInt(plantData.getAttribute("data-max-quantity")) || 0;
+
+            const quantityInput = document.getElementById("quantity");
+            const incrementBtn = document.getElementById("increment-btn");
+            const decrementBtn = document.getElementById("decrement-btn");
+
+            // Increment function
+            function incrementQuantity() {
+                const currentValue = parseInt(quantityInput.value);
+                if (currentValue < maxQuantity) {
+                    quantityInput.value = currentValue + 1;
+                }
+            }
+
+            // Decrement function
+            function decrementQuantity() {
+                const currentValue = parseInt(quantityInput.value);
+                if (currentValue > 1) {
+                    quantityInput.value = currentValue - 1;
+                }
+            }
+
+            // Attach event listeners
+            incrementBtn.addEventListener("click", incrementQuantity);
+            decrementBtn.addEventListener("click", decrementQuantity);
+        });
+    </script>
+    
+</body>

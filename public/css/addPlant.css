@@ -1,0 +1,46 @@
+body {
+    background-color: #FFFBE6;
+    font-family: Arial, sans-serif;
+    color: #347928;
+    text-align: center;
+}
+.container {
+    max-width: 900px;
+    background: #C0EBA6;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top:40px;
+}
+.image-upload {
+    background: #FFFBE6;
+    border: 2px dashed #347928;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+.image-upload input {
+    display: none;
+}
+.upload-label {
+    display: block;
+    cursor: pointer;
+    font-weight: bold;
+}
+.preview-img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+.form-control {
+    border: 2px solid #347928;
+}
+.btn-primary {
+    background-color: #FCCD2A;
+    border: none;
+    color: #347928;
+    font-weight: bold;
+}
+.btn-primary:hover {
+    background-color: #347928;
+    color: white;
+}

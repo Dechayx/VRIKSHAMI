@@ -1,0 +1,393 @@
+/* public/css/style.css (Add these adjustments below your existing card styles) */
+
+.row.ngo-grid-row {
+    /* Apply these styles to the .row containing NGO cards - let's give it a specific class */
+    display: flex;
+    /* Ensure it's a flex container */
+    flex-wrap: wrap;
+    /* Allow cards to wrap to the next line on smaller screens */
+    justify-content: center;
+    /* Center cards horizontally */
+    align-items: stretch;
+    /* Make cards in a row stretch to equal height */
+    gap: 25px;
+    /* Spacing between cards (you already have this) */
+    margin-left: -15px;
+    margin-right: -15px;
+}
+
+.col-md-4.ngo-grid-col {
+    /* Apply these styles to the .col-md-4 columns - let's give them a specific class */
+    display: flex;
+    /* Make the column itself a flex container */
+    flex-direction: column;
+    /* Arrange card content vertically within the column */
+    /* No need to set width/max-width here if your Bootstrap columns are already handling width */
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.ngo-card {
+    /* ... your existing ngo-card styles ... */
+    display: flex;
+    /* Ensure .ngo-card is also a flex container */
+    flex-direction: column;
+    /* Arrange content within the card vertically */
+    height: 100%;
+    /* Make each card take full height of its column */
+}
+
+.ngo-info {
+    margin-bottom: 20px;
+    flex-grow: 1;
+    /* Allow ngo-info section to take up available vertical space */
+    display: flex;
+    /* Make ngo-info a flex container as well */
+    flex-direction: column;
+    /* Stack name, description, etc. vertically */
+    justify-content: space-between;
+    /* Distribute space between name & description, pushing description upwards and price downwards */
+}
+
+.adoption-price {
+    /* ... your existing adoption-price styles ... */
+    margin-top: auto;
+    /* Push adoption-price to the bottom of the ngo-info section */
+    text-align: center;
+    /* Center price text, just in case */
+}
+
+.adopt-tree-button-container {
+    margin-top: auto;
+    /* Push the button container to the bottom of the ngo-card */
+    text-align: center;
+    /* Center the button */
+} 
+
+/* public/css/style.css */
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #faf0f0;
+    /* Creamy White Background */
+    color: #347928;
+    /* Dark Green Main Text Color */
+    margin: 0;
+    /* Reset default body margin */
+    padding: 0;
+    /* Reset default body padding */
+}
+
+.container {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    padding-left: 20px;
+    /* Add some left padding for smaller screens */
+    padding-right: 20px;
+    /* Add some right padding for smaller screens */
+    max-width: 1200px;
+    /* Limit container width on large screens for better readability */
+    margin-left: auto;
+    /* Center horizontally */
+    margin-right: auto;
+    /* Center horizontally */
+}
+
+h1 {
+    color: #347928;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #347928;
+    font-weight: bold;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    /* Center cards in the row */
+    gap: 25px;
+    /* Space between cards */
+    margin-left: -15px;
+    /* Adjust for Bootstrap's default container padding if needed */
+    margin-right: -15px;
+    /* Adjust for Bootstrap's default container padding if needed */
+}
+
+.col-md-4 {
+    width: calc(33.333% - 25px);
+    /* Adjust width for gap */
+    max-width: calc(33.333% - 25px);
+    padding-left: 15px;
+    /* Add padding for spacing within the row */
+    padding-right: 15px;
+    /* Add padding for spacing within the row */
+}
+
+.ngo-card,
+.ngo-detail-card {
+    background-color: #fffbe622;
+    /* Creamy White Card Background */
+    border-radius: 20px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    /* Slightly stronger shadow */
+    overflow: hidden;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.ngo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    /* Elevated effect on hover */
+}
+
+.ngo-logo-container {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 20px;
+    background-color: #fbf1f11f;
+    /* Light Green background for logo container */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ngo-logo {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    /* Or 'cover' depending on logo shape */
+}
+
+.ngo-info {
+    margin-bottom: 20px;
+}
+
+.ngo-name {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #347928;
+    /* Dark Green Name */
+}
+
+.ngo-description {
+    color: #667064;
+    /* Slightly lighter green-grey for description */
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.adoption-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #347928;
+    /* Dark Green Price */
+    margin-bottom: 25px;
+}
+
+.adoption-price .price {
+    color: #d2ae2e;
+    /* Yellow/Gold for price value */
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.adopt-tree-button,
+.donate-now-button {
+    background-color: #fcce2aa7;
+    /* Yellow/Gold Button Background */
+    color: #347928;
+    /* Dark Green Button Text */
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+    /* Remove underline from link style for button */
+}
+
+.adopt-tree-button:hover,
+.donate-now-button:hover {
+    background-color: #C0EBA6;
+    /* Light Green Button Hover */
+    transform: scale(1.05);
+}
+
+.button-icon {
+    margin-right: 8px;
+    font-size: 1.1em;
+}
+
+/* NGO Detail Specific Styles - moved here from ngo-detail.ejs */
+.ngo-detail-card {
+    background-color: #FFFBE6; /* Creamy White Card Background */
+    border-radius: 20px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08); /* Slightly stronger shadow */
+    overflow: hidden;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.ngo-detail-logo {
+    max-width: 150px; /* Larger logo for detail page */
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.ngo-detail-name {
+    color: #347928; /* Dark Green Name */
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.ngo-detail-description {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    text-align: center; /* Center align description */
+}
+
+.ngo-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.stat-item {
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #FCCD2A; /* Yellow/Gold for stats */
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #347928;
+}
+
+.donate-now-button {
+    background-color: #FCCD2A; /* Yellow/Gold Button Background */
+    color: #347928; /* Dark Green Button Text */
+    border: none;
+    padding: 15px 40px; /* Larger button on detail page */
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin: 20px auto; /* Center the button horizontally and add some vertical margin */
+    display: block; /* Make it a block element to center using margin auto */
+}
+
+.donate-now-button:hover {
+    background-color: #C0EBA6; /* Light Green Button Hover */
+    transform: scale(1.05);
+}
+
+.button-icon {
+    margin-right: 8px;
+    font-size: 1.1em;
+}
+
+.modal-content {
+    border-radius: 20px;
+}
+
+.modal-header {
+    border-bottom: none;
+}
+
+.modal-footer {
+    border-top: none;
+}
+
+.invalid-feedback {
+    display: none;
+}
+
+.is-invalid + .invalid-feedback {
+    display: block;
+}
+
+/* Responsive adjustments - adjust breakpoint and card width as needed */
+@media (max-width: 992px) {
+    .col-md-4 {
+        width: calc(50% - 25px);
+        /* Two cards per row on medium screens */
+        max-width: calc(50% - 25px);
+    }
+}
+
+@media (max-width: 768px) {
+    .col-md-4 {
+        width: 100%;
+        /* One card per row on small screens */
+        max-width: 100%;
+    }
+}
+
+/* public/css/style.css (Add these new rules at the end or wherever you organize your styles) */
+
+.learn-more-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.learn-more-button {
+    background-color: #C0EBA6;
+    /* Light Green */
+    color: #347928;
+    /* Dark Green Text */
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    /* Add hover effect if needed */
+    display: inline-flex;
+    /* For icon alignment */
+    align-items: center;
+    justify-content: center;
+}
+
+.learn-more-button:hover {
+    background-color: #FFFBE6;
+    /* Creamy White on hover */
+    transform: scale(1.03);
+    /* Slight scale up on hover for feedback */
+}

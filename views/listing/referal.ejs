@@ -1,0 +1,95 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="container">
+    <h1>Vrikshami Referral Program</h1>
+
+    <p>Share your passion for environmental conservation and grow our community! Refer a friend to Vrikshami and
+        both of you can benefit.</p>
+
+    <!-- Simulated User Profile Section -->
+    <div class="user-profile-section"
+        style="margin-bottom: 30px; padding: 20px; background-color: #f0f0f0; border-radius: 10px; text-align: center;">
+        <h2>Your Profile</h2>
+        <p><strong>User ID:</strong> <span id="userProfileId">VRK-DEMO-USER-ID</span>
+            <!-- Static Placeholder - dynamically set with JS below -->
+        </p>
+        <button class="btn btn-primary" id="generateLinkButton">Generate My Referral Link</button>
+    </div>
+
+    <h2><i class="fas fa-gift incentive-icon"></i> Get Your Referral Link & Share!</h2>
+
+    <div class="referral-section">
+        <p>Use your unique referral link below to invite friends! Just copy and share it.</p>
+
+        <div class="referral-link-container">
+            <input type="text" id="referralLinkInput" class="form-control-plaintext" readonly>
+            <button class="btn btn-outline-secondary copy-button" onclick="copyReferralLink()">
+                <i class="fas fa-copy button-icon"></i> Copy Link
+            </button>
+        </div>
+
+        <div class="share-buttons-container">
+            <p>Share via:</p>
+            <a href="#" id="whatsappShareButton" class="share-button whatsapp" title="Share on WhatsApp"
+                target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="#" id="emailShareButton" class="share-button email" title="Share via Email"
+                rel="noopener noreferrer">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+        </div>
+    </div>
+
+    <h2><i class="fas fa-trophy incentive-icon"></i> Benefits of Referring</h2>
+
+    <ul>
+        <li><i class="fas fa-check-circle" style="color: #28a745;"></i> <strong>Earn Discount Coupons:</strong> Get
+            rewarded with 50% discount coupons for every successful referral.</li>
+        <li><i class="fas fa-check-circle" style="color: #28a745;"></i> <strong>Support Environmental
+                Causes:</strong> Help spread awareness about tree adoption and support our partner NGOs' vital work.
+        </li>
+        <li><i class="fas fa-check-circle" style="color: #28a745;"></i> <strong>Grow the Vrikshami
+                Community:</strong> Expand our community of environmentally conscious individuals making a
+            difference.</li>
+    </ul>
+
+    <a href="/" class="cta-button">
+        <i class="fas fa-seedling button-icon"></i> Get Started & Adopt a Tree
+    </a>
+
+
+</div>
+
+<script>
+   document.addEventListener("DOMContentLoaded", function () {
+    // Fetch userId from EJS
+    const referralCode = "<%= userId %>";  // Inject userId from server-side EJS
+
+    document.getElementById('userProfileId').innerText = referralCode; 
+
+    document.getElementById('generateLinkButton').addEventListener('click', function () {
+        const referralLink = `http://localhost:3000/?ref=${referralCode}`;
+        document.getElementById('referralLinkInput').value = referralLink;
+        updateShareButtonLinks(referralLink);
+    });
+
+    function updateShareButtonLinks(referralLink) {
+        const whatsappShareLink = `https://wa.me/?text=Support%20environmental%20conservation%20with%20Vrikshami!%20Adopt%20a%20tree%20and%20help%20grow%20a%20greener%20future:%20${encodeURIComponent(referralLink)}`;
+        document.getElementById('whatsappShareButton').href = whatsappShareLink;
+
+        const emailSubject = encodeURIComponent("Adopt a Tree with Vrikshami & Support Conservation!");
+        const emailBody = encodeURIComponent(`Hi friend,\n\nI'm supporting environmental conservation by adopting trees through Vrikshami. Join me in making a difference! Learn more and adopt a tree here:\n\n${referralLink}`);
+        document.getElementById('emailShareButton').href = `mailto:?subject=${emailSubject}&body=${emailBody}`;
+    }
+});
+
+function copyReferralLink() {
+    const referralLinkInput = document.getElementById("referralLinkInput");
+    referralLinkInput.select();
+    referralLinkInput.setSelectionRange(0, 99999); 
+    navigator.clipboard.writeText(referralLinkInput.value);
+    alert("Referral link copied to clipboard!");
+}
+
+</script>
