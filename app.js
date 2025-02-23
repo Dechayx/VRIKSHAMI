@@ -17,7 +17,7 @@ const razorpayInstance = new Razorpay({
 });
 const BuySell=require("./models/buy-sell");
 const User=require("./models/user");
-
+const port = process.env.PORT || 3000;
 const Seller = require("./models/seller");
 const bcrypt = require('bcrypt');
 const session = require('express-session');
@@ -41,7 +41,11 @@ main().then((res)=>{
 const cloudinary = require('cloudinary').v2;
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const multer = require('multer');
-require('dotenv').config();
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+const rateLimit = require('express-rate-limit');
+const Groq = require('groq-sdk').default; // Corrected import
+
+
 
 
 app.use(session({
@@ -548,4 +552,62 @@ app.post('/generate-certificate', async (req, res) => {
         console.error("Certificate generation error:", error);
         res.status(500).send({ error: "Failed to generate certificate." });
     }
+});
+
+console.log("Checking if .env loaded:", process.env.GROQ_API_KEY ? "YES" : "NO");
+
+const groqApiKey = process.env.GROQ_API_KEY; // Use the Groq API key
+console.log("groqApiKey value:", groqApiKey);
+if (!groqApiKey) {
+    console.error("GROQ_API_KEY is not set in the environment!");
+    process.exit(1);
+}
+
+const groq = new Groq({ apiKey: groqApiKey });
+console.log("Groq instance:", groq); // Initialize the Groq client USING API KEY FROM ENV VARIABLE
+
+// Rate limiting middleware
+const limiter = rateLimit({
+    windowMs: 60 * 1000, // 1 minute
+    max: 20, // Limit each IP to 20 requests per minute
+    message: 'Too many requests from this IP, please try again after a minute',
+});
+
+app.use('/chat', limiter); // Apply the rate limiter to the /chat route
+
+// System prompt to guide the chatbot
+const systemPrompt = `You are a helpful chatbot assistant designed to answer questions ONLY about plant adoption, plants, the environment, and conservation.  If a user asks a question outside of these topics, respond with "I am designed to answer questions specifically about plant adoption, plants, the environment, and conservation.  Please ask a question related to these topics."`;
+
+app.post('/chat', async (req, res) => {
+    const { message } = req.body;
+    console.log('Received message:', message);
+
+    try {
+        console.log('Sending to Groq:', message);
+
+        const chatCompletion = await groq.chat.completions.create({
+            messages: [
+                { role: 'system', content: systemPrompt }, // Add the system prompt
+                { role: 'user', content: message }
+            ],
+            model: 'mixtral-8x7b-32768', // Or another Groq model
+        });
+        console.log('Groq response:', chatCompletion);
+
+        const reply = chatCompletion.choices[0].message.content.trim();
+
+        // Check for out-of-scope responses (optional)
+        if (reply.toLowerCase().includes("i am designed to answer questions specifically about plant adoption")) { // Customize this check based on what your model returns.
+            res.json({ reply: "I am designed to answer questions specifically about plant adoption, plants, the environment, and conservation. Please ask a question related to these topics." });
+        } else {
+            res.json({ reply: reply });
+        }
+    } catch (error) {
+        console.error('Error communicating with Groq:', error);
+        res.status(500).json({ error: 'Error communicating with Groq' });
+    }
+});
+
+app.listen(port, () => {
+    console.log(`Server is running on http://localhost:${port}`);
 });

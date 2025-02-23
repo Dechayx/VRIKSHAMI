@@ -44,7 +44,7 @@ const ngoSchema = new mongoose.Schema({
     }],
     trustLink: {
         type: String,
-        required: true,
+        
         trim: true,
         validate: {
             validator: function(v) {
